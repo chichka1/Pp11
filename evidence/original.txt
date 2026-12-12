@@ -1,0 +1,79 @@
+table_name|column_name|data_type|is_nullable|is_identity|column_default
+clients|client_id|integer|NO|YES|
+clients|full_name|text|NO|NO|
+clients|email|text|NO|NO|
+devices|device_id|integer|NO|YES|
+devices|client_id|integer|NO|NO|
+devices|model|text|NO|NO|
+devices|serial_no|text|NO|NO|
+items|order_id|integer|NO|NO|
+items|service_id|integer|NO|NO|
+items|qty|integer|NO|NO|1
+items|unit_price|numeric|NO|NO|
+orders|order_id|integer|NO|YES|
+orders|device_id|integer|NO|NO|
+orders|staff_id|integer|NO|NO|
+orders|opened_on|date|NO|NO|CURRENT_DATE
+orders|due_on|date|YES|NO|
+orders|status|text|NO|NO|'accepted'::text
+orders|closed_on|date|YES|NO|
+services|service_id|integer|NO|YES|
+services|title|text|NO|NO|
+services|price|numeric|NO|NO|
+staff|staff_id|integer|NO|YES|
+staff|full_name|text|NO|NO|
+staff|specialty|text|NO|NO|
+conrelid|conname|pg_get_constraintdef
+repair.clients|clients_email_check|CHECK ((email ~~ '_%@_%._%'::text))
+repair.clients|clients_email_key|UNIQUE (email)
+repair.clients|clients_full_name_check|CHECK ((btrim(full_name) <> ''::text))
+repair.clients|clients_pkey|PRIMARY KEY (client_id)
+repair.devices|devices_client_id_fkey|FOREIGN KEY (client_id) REFERENCES repair.clients(client_id) ON UPDATE CASCADE ON DELETE RESTRICT
+repair.devices|devices_model_check|CHECK ((btrim(model) <> ''::text))
+repair.devices|devices_pkey|PRIMARY KEY (device_id)
+repair.devices|devices_serial_no_check|CHECK ((btrim(serial_no) <> ''::text))
+repair.devices|devices_serial_no_key|UNIQUE (serial_no)
+repair.items|items_order_id_fkey|FOREIGN KEY (order_id) REFERENCES repair.orders(order_id) ON UPDATE CASCADE ON DELETE CASCADE
+repair.items|items_pkey|PRIMARY KEY (order_id, service_id)
+repair.items|items_qty_check|CHECK ((qty > 0))
+repair.items|items_service_id_fkey|FOREIGN KEY (service_id) REFERENCES repair.services(service_id) ON UPDATE CASCADE ON DELETE RESTRICT
+repair.items|items_unit_price_check|CHECK (((unit_price >= (0)::numeric) AND (unit_price <> 'NaN'::numeric)))
+repair.orders|done_date|CHECK (((status = 'done'::text) = (closed_on IS NOT NULL)))
+repair.orders|final_dates|CHECK ((closed_on >= opened_on))
+repair.orders|orders_device_id_fkey|FOREIGN KEY (device_id) REFERENCES repair.devices(device_id) ON UPDATE CASCADE ON DELETE RESTRICT
+repair.orders|orders_pkey|PRIMARY KEY (order_id)
+repair.orders|orders_staff_id_fkey|FOREIGN KEY (staff_id) REFERENCES repair.staff(staff_id) ON UPDATE CASCADE ON DELETE RESTRICT
+repair.orders|orders_status_check|CHECK ((status = ANY (ARRAY['accepted'::text, 'working'::text, 'done'::text, 'cancelled'::text])))
+repair.orders|plan_dates|CHECK ((due_on >= opened_on))
+repair.services|services_pkey|PRIMARY KEY (service_id)
+repair.services|services_price_check|CHECK (((price >= (0)::numeric) AND (price <> 'NaN'::numeric)))
+repair.services|services_title_check|CHECK ((btrim(title) <> ''::text))
+repair.services|services_title_key|UNIQUE (title)
+repair.staff|staff_full_name_check|CHECK ((btrim(full_name) <> ''::text))
+repair.staff|staff_pkey|PRIMARY KEY (staff_id)
+repair.staff|staff_specialty_check|CHECK ((btrim(specialty) <> ''::text))
+indexname|indexdef
+clients_email_key|CREATE UNIQUE INDEX clients_email_key ON repair.clients USING btree (email)
+clients_pkey|CREATE UNIQUE INDEX clients_pkey ON repair.clients USING btree (client_id)
+devices_pkey|CREATE UNIQUE INDEX devices_pkey ON repair.devices USING btree (device_id)
+devices_serial_no_key|CREATE UNIQUE INDEX devices_serial_no_key ON repair.devices USING btree (serial_no)
+items_pkey|CREATE UNIQUE INDEX items_pkey ON repair.items USING btree (order_id, service_id)
+ix_device|CREATE INDEX ix_device ON repair.orders USING btree (device_id)
+ix_opened|CREATE INDEX ix_opened ON repair.orders USING btree (opened_on)
+ix_queue|CREATE INDEX ix_queue ON repair.orders USING btree (staff_id, status, opened_on DESC, order_id DESC)
+orders_pkey|CREATE UNIQUE INDEX orders_pkey ON repair.orders USING btree (order_id)
+services_pkey|CREATE UNIQUE INDEX services_pkey ON repair.services USING btree (service_id)
+services_title_key|CREATE UNIQUE INDEX services_title_key ON repair.services USING btree (title)
+staff_pkey|CREATE UNIQUE INDEX staff_pkey ON repair.staff USING btree (staff_id)
+relation|count|digest
+clients|20|cf1894cdb9eb77f798461b8bb1f3bcae
+relation|count|digest
+devices|30|9c6c412f804165251ff093364f8ee9a8
+relation|count|digest
+staff|5|5a17fc9ac09f1d3e5faeaf058df3781d
+relation|count|digest
+services|10|1c8429e1d33aebb5f7d6bb92d3474926
+relation|count|digest
+orders|12050|fbba5a4421322d1f6b8dfc2fb177fe82
+relation|count|digest
+items|24100|23184bdcd8a3a4631db74f1d9fccee94

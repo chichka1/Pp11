@@ -1,0 +1,53 @@
+-- B01. Поступления за один день.
+SELECT order_id, device_id, status FROM repair.orders
+WHERE opened_on=DATE '2025-05-10' ORDER BY order_id;
+QUERY PLAN
+Sort  (cost=239.77..239.79 rows=9 width=15) (actual time=2.417..2.418 rows=9 loops=1)
+  Sort Key: order_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=92
+  ->  Seq Scan on orders  (cost=0.00..239.62 rows=9 width=15) (actual time=0.206..2.344 rows=9 loops=1)
+        Filter: (opened_on = '2025-05-10'::date)
+        Rows Removed by Filter: 12041
+        Buffers: shared hit=89
+Planning:
+  Buffers: shared hit=76
+Planning Time: 2.862 ms
+Execution Time: 2.630 ms
+
+-- B02. Последние 12 работ в очереди второго мастера.
+SELECT order_id, opened_on, device_id FROM repair.orders
+WHERE staff_id=2 AND status='working'
+ORDER BY opened_on DESC, order_id DESC LIMIT 12;
+QUERY PLAN
+Limit  (cost=284.28..284.31 rows=12 width=12) (actual time=6.523..6.528 rows=12 loops=1)
+  Buffers: shared hit=95
+  ->  Sort  (cost=284.28..285.87 rows=634 width=12) (actual time=6.521..6.523 rows=12 loops=1)
+        Sort Key: opened_on DESC, order_id DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=95
+        ->  Seq Scan on orders  (cost=0.00..269.75 rows=634 width=12) (actual time=0.118..6.052 rows=634 loops=1)
+              Filter: ((staff_id = 2) AND (status = 'working'::text))
+              Rows Removed by Filter: 11416
+              Buffers: shared hit=89
+Planning:
+  Buffers: shared hit=92
+Planning Time: 4.934 ms
+Execution Time: 6.717 ms
+
+-- B03. История устройства для индекса внешнего ключа.
+SELECT order_id, opened_on, status FROM repair.orders
+WHERE device_id=7 ORDER BY opened_on, order_id;
+QUERY PLAN
+Sort  (cost=257.67..258.71 rows=415 width=15) (actual time=4.802..4.832 rows=415 loops=1)
+  Sort Key: opened_on, order_id
+  Sort Method: quicksort  Memory: 39kB
+  Buffers: shared hit=95
+  ->  Seq Scan on orders  (cost=0.00..239.62 rows=415 width=15) (actual time=0.087..4.451 rows=415 loops=1)
+        Filter: (device_id = 7)
+        Rows Removed by Filter: 11635
+        Buffers: shared hit=89
+Planning:
+  Buffers: shared hit=81
+Planning Time: 3.331 ms
+Execution Time: 5.147 ms

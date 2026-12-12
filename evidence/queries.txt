@@ -1,0 +1,270 @@
+-- Q01. Активные заказы, принятые за первую неделю декабря.
+SELECT order_id, opened_on, status, due_on
+FROM repair.orders
+WHERE status IN ('accepted','working')
+  AND opened_on >= DATE '2026-12-01' AND opened_on < DATE '2026-12-08'
+ORDER BY opened_on, order_id;
+order_id|opened_on|status|due_on
+36|2026-12-02|accepted|2026-12-06
+37|2026-12-03|working|2026-12-07
+41|2026-12-05|accepted|2026-12-09
+42|2026-12-05|working|
+46|2026-12-07|accepted|2026-12-11
+Rows: 5
+
+-- Q02. Поиск по фрагменту модели без учёта регистра.
+SELECT device_id, serial_no, model FROM repair.devices
+WHERE model ILIKE '%orION%' ORDER BY device_id;
+device_id|serial_no|model
+1|SC-00001|Ноутбук Orion 11
+6|SC-00006|Ноутбук Orion 16
+11|SC-00011|Ноутбук Orion 14
+16|SC-00016|Ноутбук Orion 12
+21|SC-00021|Ноутбук Orion 10
+26|SC-00026|Ноутбук Orion 15
+Rows: 6
+
+-- Q03. Карточка каждого заказа с клиентом, устройством и мастером.
+SELECT o.order_id, c.full_name AS client, d.model, d.serial_no,
+       m.full_name AS technician
+FROM repair.orders o JOIN repair.devices d USING (device_id)
+JOIN repair.clients c USING (client_id)
+JOIN repair.staff m USING (staff_id) ORDER BY o.order_id;
+order_id|client|model|serial_no|technician
+1|Анна Лесова|Ноутбук Orion 11|SC-00001|Пётр Вишнёв
+2|Илья Мирный|Планшет Nova 12|SC-00002|Нина Летова
+3|Олег Южный|Телефон Luna 13|SC-00003|Макар Степной
+4|Лидия Липова|Монитор Vega 14|SC-00004|Ольга Соснова
+5|Фёдор Громов|Принтер Echo 15|SC-00005|Пётр Вишнёв
+6|Дина Майская|Ноутбук Orion 16|SC-00006|Нина Летова
+7|Глеб Рыбаков|Планшет Nova 10|SC-00007|Макар Степной
+8|Иван Поляков|Телефон Luna 11|SC-00008|Ольга Соснова
+9|Яна Лукина|Монитор Vega 12|SC-00009|Пётр Вишнёв
+10|Лев Тихий|Принтер Echo 13|SC-00010|Нина Летова
+11|Роман Лесков|Ноутбук Orion 14|SC-00011|Макар Степной
+12|Инна Туманова|Планшет Nova 15|SC-00012|Ольга Соснова
+13|Зоя Синица|Телефон Luna 16|SC-00013|Пётр Вишнёв
+14|Артём Ветров|Монитор Vega 10|SC-00014|Нина Летова
+15|Вера Долина|Принтер Echo 11|SC-00015|Макар Степной
+16|Ева Невская|Ноутбук Orion 12|SC-00016|Ольга Соснова
+17|Семён Борин|Планшет Nova 13|SC-00017|Пётр Вишнёв
+18|Лада Смирнова|Телефон Luna 14|SC-00018|Нина Летова
+19|Марк Орлов|Монитор Vega 15|SC-00019|Макар Степной
+20|Анна Лесова|Принтер Echo 16|SC-00020|Ольга Соснова
+21|Илья Мирный|Ноутбук Orion 10|SC-00021|Пётр Вишнёв
+22|Олег Южный|Планшет Nova 11|SC-00022|Нина Летова
+23|Лидия Липова|Телефон Luna 12|SC-00023|Макар Степной
+24|Фёдор Громов|Монитор Vega 13|SC-00024|Ольга Соснова
+25|Дина Майская|Принтер Echo 14|SC-00025|Пётр Вишнёв
+26|Глеб Рыбаков|Ноутбук Orion 15|SC-00026|Нина Летова
+27|Иван Поляков|Планшет Nova 16|SC-00027|Макар Степной
+28|Яна Лукина|Телефон Luna 10|SC-00028|Ольга Соснова
+29|Лев Тихий|Монитор Vega 11|SC-00029|Пётр Вишнёв
+30|Роман Лесков|Принтер Echo 12|SC-00030|Нина Летова
+31|Анна Лесова|Ноутбук Orion 11|SC-00001|Макар Степной
+32|Илья Мирный|Планшет Nova 12|SC-00002|Ольга Соснова
+33|Олег Южный|Телефон Luna 13|SC-00003|Пётр Вишнёв
+34|Лидия Липова|Монитор Vega 14|SC-00004|Нина Летова
+35|Фёдор Громов|Принтер Echo 15|SC-00005|Макар Степной
+36|Дина Майская|Ноутбук Orion 16|SC-00006|Ольга Соснова
+37|Глеб Рыбаков|Планшет Nova 10|SC-00007|Пётр Вишнёв
+38|Иван Поляков|Телефон Luna 11|SC-00008|Нина Летова
+39|Яна Лукина|Монитор Vega 12|SC-00009|Макар Степной
+40|Лев Тихий|Принтер Echo 13|SC-00010|Ольга Соснова
+41|Роман Лесков|Ноутбук Orion 14|SC-00011|Пётр Вишнёв
+42|Инна Туманова|Планшет Nova 15|SC-00012|Нина Летова
+43|Зоя Синица|Телефон Luna 16|SC-00013|Макар Степной
+44|Артём Ветров|Монитор Vega 10|SC-00014|Ольга Соснова
+45|Вера Долина|Принтер Echo 11|SC-00015|Пётр Вишнёв
+46|Ева Невская|Ноутбук Orion 12|SC-00016|Нина Летова
+47|Семён Борин|Планшет Nova 13|SC-00017|Макар Степной
+48|Лада Смирнова|Телефон Luna 14|SC-00018|Ольга Соснова
+49|Марк Орлов|Монитор Vega 15|SC-00019|Пётр Вишнёв
+50|Анна Лесова|Принтер Echo 16|SC-00020|Нина Летова
+Rows: 50
+
+-- Q04. Все клиенты, включая клиентов без обращений.
+SELECT c.client_id, c.full_name, count(o.order_id) AS orders_count
+FROM repair.clients c LEFT JOIN repair.devices d USING (client_id)
+LEFT JOIN repair.orders o USING (device_id)
+GROUP BY c.client_id, c.full_name ORDER BY c.client_id;
+client_id|full_name|orders_count
+1|Анна Лесова|4
+2|Илья Мирный|3
+3|Олег Южный|3
+4|Лидия Липова|3
+5|Фёдор Громов|3
+6|Дина Майская|3
+7|Глеб Рыбаков|3
+8|Иван Поляков|3
+9|Яна Лукина|3
+10|Лев Тихий|3
+11|Роман Лесков|3
+12|Инна Туманова|2
+13|Зоя Синица|2
+14|Артём Ветров|2
+15|Вера Долина|2
+16|Ева Невская|2
+17|Семён Борин|2
+18|Лада Смирнова|2
+19|Марк Орлов|2
+20|Павел Лучин|0
+Rows: 20
+
+-- Q05. Сумма по зафиксированным ценам. Пустой заказ даёт ноль.
+SELECT o.order_id, coalesce(sum(i.qty*i.unit_price),0) AS total
+FROM repair.orders o LEFT JOIN repair.items i USING (order_id)
+GROUP BY o.order_id ORDER BY o.order_id;
+order_id|total
+1|2150.00
+2|3800.00
+3|1790.00
+4|3660.00
+5|3950.00
+6|1640.00
+7|4110.00
+8|1200.00
+9|1700.00
+10|3400.00
+11|2150.00
+12|3800.00
+13|1790.00
+14|3660.00
+15|3950.00
+16|1640.00
+17|4110.00
+18|1200.00
+19|1700.00
+20|3400.00
+21|2150.00
+22|3800.00
+23|1790.00
+24|3660.00
+25|3950.00
+26|1640.00
+27|4110.00
+28|1200.00
+29|1700.00
+30|3400.00
+31|2150.00
+32|3800.00
+33|1790.00
+34|3660.00
+35|3950.00
+36|1640.00
+37|4110.00
+38|1200.00
+39|1700.00
+40|3400.00
+41|2150.00
+42|3800.00
+43|1790.00
+44|3660.00
+45|3950.00
+46|1640.00
+47|4110.00
+48|1200.00
+49|1700.00
+50|3400.00
+Rows: 50
+
+-- Q06. Мастера с пятью и более завершёнными заказами.
+SELECT m.staff_id, m.full_name, count(*) AS completed
+FROM repair.staff m JOIN repair.orders o USING (staff_id)
+WHERE o.status='done' GROUP BY m.staff_id, m.full_name
+HAVING count(*)>=5 ORDER BY completed DESC, m.staff_id;
+staff_id|full_name|completed
+4|Ольга Соснова|6
+1|Пётр Вишнёв|5
+3|Макар Степной|5
+Rows: 3
+
+-- Q07. Заказы дороже среднего среди заказов с позициями.
+WITH totals AS (
+    SELECT order_id, sum(qty*unit_price) AS amount
+    FROM repair.items GROUP BY order_id
+)
+SELECT order_id, amount FROM totals
+WHERE amount > (SELECT avg(amount) FROM totals)
+ORDER BY amount DESC, order_id;
+order_id|amount
+7|4110.00
+17|4110.00
+27|4110.00
+37|4110.00
+47|4110.00
+5|3950.00
+15|3950.00
+25|3950.00
+35|3950.00
+45|3950.00
+2|3800.00
+12|3800.00
+22|3800.00
+32|3800.00
+42|3800.00
+4|3660.00
+14|3660.00
+24|3660.00
+34|3660.00
+44|3660.00
+10|3400.00
+20|3400.00
+30|3400.00
+40|3400.00
+50|3400.00
+Rows: 25
+
+-- Q08. Просроченные активные заказы на контрольную дату.
+SELECT order_id, due_on, status, DATE '2026-12-12'-due_on AS days_late
+FROM repair.orders
+WHERE status IN ('accepted','working') AND due_on < DATE '2026-12-12'
+ORDER BY due_on, order_id;
+order_id|due_on|status|days_late
+1|2026-11-19|accepted|23
+2|2026-11-19|working|23
+6|2026-11-21|accepted|21
+11|2026-11-24|accepted|18
+12|2026-11-24|working|18
+16|2026-11-26|accepted|16
+17|2026-11-27|working|15
+22|2026-11-29|working|13
+26|2026-12-01|accepted|11
+27|2026-12-02|working|10
+31|2026-12-04|accepted|8
+32|2026-12-04|working|8
+36|2026-12-06|accepted|6
+37|2026-12-07|working|5
+41|2026-12-09|accepted|3
+46|2026-12-11|accepted|1
+Rows: 16
+
+-- Q09. Пять самых востребованных услуг по числу единиц без отмен.
+SELECT s.title, sum(i.qty) AS units
+FROM repair.services s JOIN repair.items i USING (service_id)
+JOIN repair.orders o USING (order_id) WHERE o.status<>'cancelled'
+GROUP BY s.service_id, s.title ORDER BY units DESC, s.service_id LIMIT 5;
+title|units
+Восстановление контакта|20
+Пайка элемента|20
+Диагностика|10
+Чистка корпуса|10
+Замена кабеля|10
+Rows: 5
+
+-- Q10. Заказы, принятые в декабре, и сумма по завершённым из них.
+WITH bill AS (
+    SELECT order_id, sum(qty*unit_price) AS amount
+    FROM repair.items GROUP BY order_id
+)
+SELECT count(*) AS total,
+       count(*) FILTER (WHERE status='accepted') AS accepted,
+       count(*) FILTER (WHERE status='working') AS working,
+       count(*) FILTER (WHERE status='done') AS done,
+       count(*) FILTER (WHERE status='cancelled') AS cancelled,
+       coalesce(sum(amount) FILTER (WHERE status='done'),0) AS revenue
+FROM repair.orders LEFT JOIN bill USING (order_id)
+WHERE opened_on>=DATE '2026-12-01' AND opened_on<DATE '2027-01-01';
+total|accepted|working|done|cancelled|revenue
+18|3|3|8|4|16700.00
+Rows: 1

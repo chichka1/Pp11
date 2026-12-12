@@ -1,0 +1,122 @@
+version
+PostgreSQL 17.8 on x86_64-windows, compiled by msvc-19.44.35222, 64-bit
+01_create_database.sql
+CREATE DATABASE
+02_schema.sql
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COMMIT
+count
+6
+03_seed.sql
+BEGIN
+INSERT 0 20
+INSERT 0 30
+INSERT 0 5
+INSERT 0 10
+INSERT 0 50
+INSERT 0 100
+COMMIT
+
+status|count
+accepted|10
+cancelled|10
+done|20
+working|10
+no_jobs
+1
+many_devices
+11
+avg
+2740.0000000000000000
+06_benchmark_data.sql
+BEGIN
+INSERT 0 24000
+COMMIT
+ANALYZE
+ANALYZE
+07_indexes.sql
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+B01: 9 rows, equal before/after, sha256=427e9f3b7a5d016ce07cbddb9dbef7949acb029bc6df5934aac81d9133ec0c7a
+B02: 12 rows, equal before/after, sha256=c8a04cab80c061be117766cae0d270f5e00b3e16404c0c52919af63fae6fc079
+B03: 415 rows, equal before/after, sha256=d245a28134697c8a80f1680d353e0cd07a44bbd129d32a46509191e49a062be5
+order_id|device_id|status
+811|5|done
+2151|8|done
+3491|11|done
+4831|15|done
+6171|18|done
+7511|21|done
+8851|24|done
+10191|28|done
+11531|1|done
+order_id|opened_on|device_id
+42|2026-12-05|12
+22|2026-11-25|22
+2|2026-11-15|2
+10692|2026-08-30|17
+6672|2026-08-30|7
+2652|2026-08-30|27
+6987|2026-08-25|2
+2967|2026-08-25|23
+9982|2026-08-20|4
+3282|2026-08-20|18
+10297|2026-08-15|29
+6277|2026-08-15|19
+08_roles.sql
+BEGIN
+CREATE ROLE
+CREATE ROLE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+
+current_user|rolsuper|rolcreatedb|rolcreaterole|rolinherit|rolreplication|rolbypassrls|db_create|db_temp|public_create|repair_create
+sc1101_2v_op|f|f|f|f|f|f|f|f|f|f
+tablename|tableowner|read|ins|upd|del
+clients|lab_admin|t|f|f|f
+devices|lab_admin|t|f|f|f
+items|lab_admin|t|t|t|f
+orders|lab_admin|t|t|t|f
+services|lab_admin|t|f|f|f
+staff|lab_admin|t|f|f|f
+count
+12050
+
+current_user|rolsuper|rolcreatedb|rolcreaterole|rolinherit|rolreplication|rolbypassrls|db_create|db_temp|public_create|repair_create
+sc1101_2v_ro|f|f|f|f|f|f|f|f|f|f
+tablename|tableowner|read|ins|upd|del
+clients|lab_admin|t|f|f|f
+devices|lab_admin|t|f|f|f
+items|lab_admin|t|f|f|f
+orders|lab_admin|t|f|f|f
+services|lab_admin|t|f|f|f
+staff|lab_admin|t|f|f|f
+count
+12050
+BEGIN
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+order_id|status|qty
+12052|working|2
+ROLLBACK
+Second clean cluster. Scripts 01-08 OK. Demo Q01-Q10 outputs, definitions and six final table digests match run 1. Negative tests OK.

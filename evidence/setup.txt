@@ -1,0 +1,16 @@
+version
+PostgreSQL 17.8 on x86_64-windows, compiled by msvc-19.44.35222, 64-bit
+01_create_database.sql
+CREATE DATABASE
+02_schema.sql
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COMMIT
+count
+6

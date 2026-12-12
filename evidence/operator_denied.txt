@@ -1,0 +1,48 @@
+session_user: sc1101_2v_op
+
+BEGIN;
+DELETE FROM repair.orders WHERE order_id=1;
+ROLLBACK;
+BEGIN
+ERROR:  42501: permission denied for table orders
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+BEGIN;
+DELETE FROM repair.items WHERE order_id=1;
+ROLLBACK;
+BEGIN
+ERROR:  42501: permission denied for table items
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+BEGIN;
+UPDATE repair.services SET price=1 WHERE service_id=1;
+ROLLBACK;
+BEGIN
+ERROR:  42501: permission denied for table services
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+BEGIN;
+CREATE TABLE repair.forbidden(id int);
+ROLLBACK;
+BEGIN
+ERROR:  42501: permission denied for schema repair
+LINE 1: CREATE TABLE repair.forbidden(id int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+BEGIN;
+CREATE TABLE public.forbidden(id int);
+ROLLBACK;
+BEGIN
+ERROR:  42501: permission denied for schema public
+LINE 1: CREATE TABLE public.forbidden(id int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+BEGIN;
+CREATE ROLE sc1101_forbidden;
+ROLLBACK;
+BEGIN
+ERROR:  42501: permission denied to create role
+DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+LOCATION:  CreateRole, user.c:320

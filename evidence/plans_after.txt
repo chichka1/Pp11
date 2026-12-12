@@ -1,0 +1,54 @@
+-- B01. Поступления за один день.
+SELECT order_id, device_id, status FROM repair.orders
+WHERE opened_on=DATE '2025-05-10' ORDER BY order_id;
+QUERY PLAN
+Sort  (cost=32.02..32.05 rows=9 width=15) (actual time=0.507..0.509 rows=9 loops=1)
+  Sort Key: order_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=12 read=2
+  ->  Bitmap Heap Scan on orders  (cost=4.35..31.88 rows=9 width=15) (actual time=0.213..0.388 rows=9 loops=1)
+        Recheck Cond: (opened_on = '2025-05-10'::date)
+        Heap Blocks: exact=9
+        Buffers: shared hit=9 read=2
+        ->  Bitmap Index Scan on ix_opened  (cost=0.00..4.35 rows=9 width=0) (actual time=0.135..0.136 rows=9 loops=1)
+              Index Cond: (opened_on = '2025-05-10'::date)
+              Buffers: shared read=2
+Planning:
+  Buffers: shared hit=148 read=3
+Planning Time: 7.183 ms
+Execution Time: 0.792 ms
+
+-- B02. Последние 12 работ в очереди второго мастера.
+SELECT order_id, opened_on, device_id FROM repair.orders
+WHERE staff_id=2 AND status='working'
+ORDER BY opened_on DESC, order_id DESC LIMIT 12;
+QUERY PLAN
+Limit  (cost=0.29..7.33 rows=12 width=12) (actual time=0.143..0.299 rows=12 loops=1)
+  Buffers: shared hit=10 read=2
+  ->  Index Scan using ix_queue on orders  (cost=0.29..372.55 rows=634 width=12) (actual time=0.142..0.295 rows=12 loops=1)
+        Index Cond: ((staff_id = 2) AND (status = 'working'::text))
+        Buffers: shared hit=10 read=2
+Planning:
+  Buffers: shared hit=151
+Planning Time: 7.390 ms
+Execution Time: 0.397 ms
+
+-- B03. История устройства для индекса внешнего ключа.
+SELECT order_id, opened_on, status FROM repair.orders
+WHERE device_id=7 ORDER BY opened_on, order_id;
+QUERY PLAN
+Sort  (cost=119.73..120.77 rows=415 width=15) (actual time=2.429..2.463 rows=415 loops=1)
+  Sort Key: opened_on, order_id
+  Sort Method: quicksort  Memory: 39kB
+  Buffers: shared hit=95 read=2
+  ->  Bitmap Heap Scan on orders  (cost=7.50..101.69 rows=415 width=15) (actual time=0.294..2.072 rows=415 loops=1)
+        Recheck Cond: (device_id = 7)
+        Heap Blocks: exact=89
+        Buffers: shared hit=89 read=2
+        ->  Bitmap Index Scan on ix_device  (cost=0.00..7.40 rows=415 width=0) (actual time=0.195..0.195 rows=415 loops=1)
+              Index Cond: (device_id = 7)
+              Buffers: shared read=2
+Planning:
+  Buffers: shared hit=137
+Planning Time: 7.368 ms
+Execution Time: 2.787 ms

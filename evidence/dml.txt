@@ -1,0 +1,24 @@
+05_dml_transactions.sql
+BEGIN
+CREATE TABLE
+INSERT 0 1
+INSERT 0 2
+COMMIT
+order_id|positions|amount
+51|2|1050.00
+order_id|status|closed_on
+51|done|2026-12-11
+UPDATE 1
+BEGIN
+during_change
+9
+UPDATE 1
+ROLLBACK
+after_rollback
+1
+order_id
+51
+DELETE 1
+remaining
+0
+DROP TABLE

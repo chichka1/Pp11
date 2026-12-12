@@ -1,0 +1,12 @@
+BEGIN;
+SELECT sum(qty*unit_price) AS original FROM repair.items WHERE order_id=1;
+UPDATE repair.services SET price=900 WHERE service_id=1;
+SELECT sum(qty*unit_price) AS unchanged FROM repair.items WHERE order_id=1;
+ROLLBACK;
+BEGIN
+original
+2150.00
+UPDATE 1
+unchanged
+2150.00
+ROLLBACK

@@ -1,0 +1,38 @@
+06_benchmark_data.sql
+BEGIN
+INSERT 0 24000
+COMMIT
+ANALYZE
+ANALYZE
+07_indexes.sql
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+B01: 9 rows, equal before/after, sha256=427e9f3b7a5d016ce07cbddb9dbef7949acb029bc6df5934aac81d9133ec0c7a
+B02: 12 rows, equal before/after, sha256=c8a04cab80c061be117766cae0d270f5e00b3e16404c0c52919af63fae6fc079
+B03: 415 rows, equal before/after, sha256=d245a28134697c8a80f1680d353e0cd07a44bbd129d32a46509191e49a062be5
+order_id|device_id|status
+811|5|done
+2151|8|done
+3491|11|done
+4831|15|done
+6171|18|done
+7511|21|done
+8851|24|done
+10191|28|done
+11531|1|done
+order_id|opened_on|device_id
+42|2026-12-05|12
+22|2026-11-25|22
+2|2026-11-15|2
+10692|2026-08-30|17
+6672|2026-08-30|7
+2652|2026-08-30|27
+6987|2026-08-25|2
+2967|2026-08-25|23
+9982|2026-08-20|4
+3282|2026-08-20|18
+10297|2026-08-15|29
+6277|2026-08-15|19

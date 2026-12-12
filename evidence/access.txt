@@ -1,0 +1,46 @@
+08_roles.sql
+BEGIN
+CREATE ROLE
+CREATE ROLE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+
+current_user|rolsuper|rolcreatedb|rolcreaterole|rolinherit|rolreplication|rolbypassrls|db_create|db_temp|public_create|repair_create
+sc1101_2v_op|f|f|f|f|f|f|f|f|f|f
+tablename|tableowner|read|ins|upd|del
+clients|lab_admin|t|f|f|f
+devices|lab_admin|t|f|f|f
+items|lab_admin|t|t|t|f
+orders|lab_admin|t|t|t|f
+services|lab_admin|t|f|f|f
+staff|lab_admin|t|f|f|f
+count
+12050
+
+current_user|rolsuper|rolcreatedb|rolcreaterole|rolinherit|rolreplication|rolbypassrls|db_create|db_temp|public_create|repair_create
+sc1101_2v_ro|f|f|f|f|f|f|f|f|f|f
+tablename|tableowner|read|ins|upd|del
+clients|lab_admin|t|f|f|f
+devices|lab_admin|t|f|f|f
+items|lab_admin|t|f|f|f
+orders|lab_admin|t|f|f|f
+services|lab_admin|t|f|f|f
+staff|lab_admin|t|f|f|f
+count
+12050
+BEGIN
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+order_id|status|qty
+12052|working|2
+ROLLBACK
